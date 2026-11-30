@@ -1,35 +1,45 @@
-# 🚦 Akıllı Trafik Işığı Sistemi (Smart Traffic Light System)
+# 🚦 Traffic Light Controller
 
-Bu proje; temel dijital elektronik, mikrodenetleyici mimarisi ve zamanlama kontrolünü C++ diliyle modelleyen bir mühendislik çalışmasıdır.
+> **My first embedded systems learning project**
+> Marmara University – Electrical & Electronics Engineering · **Feyza Öztürk**
 
----
-
-## 📌 Proje Mantığı
-Trafik lambalarının gerçek dünyadaki geçiş sıralamasını simüle eder:
-1. **DUR (Kırmızı):** 3 saniye dur sinyali.
-2. **HAZIRLAN (Kırmızı + Sarı):** 1 saniye kalkış hazırlığı.
-3. **GEÇ (Yeşil):** 3 saniye geçiş serbest.
-4. **YAVAŞLA (Sarı):** 1 saniye durmaya hazırlık uyarısı.
+A simple Arduino project that cycles three LEDs through a standard traffic light sequence. I built it to learn digital outputs (GPIO), timing, and how to size a current-limiting resistor for an LED.
 
 ---
 
-## ⚡ Donanım ve Devre Bağlantıları
+## 🔁 Sequence
 
-| Bileşen | Mikrodenetleyici Pini | Koruma Direnci | Fonksiyon |
-| :--- | :---: | :---: | :--- |
-| **Kırmızı LED** | `Pin 13` | 220Ω | Dur sinyali için dijital çıkış |
-| **Sarı LED** | `Pin 12` | 220Ω | İkaz / geçiş hazırlığı çıkışı |
-| **Yeşil LED** | `Pin 11` | 220Ω | Geçiş sinyali çıkışı |
-| **GND** | Katot (-) | - | Devrenin ortak toprak hattı |
-
-### 🔬 Mühendislik Notu: Direnç Hesabı (Ohm Kanunu)
-LED'lerin güvenli çalışma akımı yaklaşık $15\text{ mA}$ ($0.015\text{ A}$) seviyesindedir. Mikrodenetleyicinin $5\text{ V}$ çıkışında LED'lerin aşırı akımdan zarar görmemesi için seri koruma direnci hesaplanmıştır:
-
-* $V_R = V_{kaynak} - V_{LED} = 5\text{V} - 2\text{V} = 3\text{V}$
-* $R = \frac{V_R}{I} = \frac{3\text{V}}{0.015\text{A}} = 200\,\Omega \implies \text{Standart Değer: } 220\,\Omega$
+| Step | Lights | Duration |
+| :--- | :--- | :---: |
+| 1. Stop | 🔴 Red | 3 s |
+| 2. Get ready | 🔴 Red + 🟡 Yellow | 1 s |
+| 3. Go | 🟢 Green | 3 s |
+| 4. Slow down | 🟡 Yellow | 1 s |
 
 ---
 
-## 👩‍💻 Geliştirici
-* **Feyza Öztürk**
-* Marmara Üniversitesi - Elektrik-Elektronik Mühendisliği
+## ⚡ Wiring
+
+| Component | Arduino Uno Pin | Series Resistor |
+| :--- | :---: | :---: |
+| Red LED | D13 | 220 Ω |
+| Yellow LED | D12 | 220 Ω |
+| Green LED | D11 | 220 Ω |
+| LED cathodes (–) | GND | – |
+
+---
+
+## 🔬 What I Learned: LED Resistor Sizing
+
+An Arduino pin outputs 5 V. A red LED drops about 2 V and is safe at around 15 mA. The resistor takes the remaining voltage (Ohm's law):
+
+$$R = \frac{V_{supply} - V_{LED}}{I} = \frac{5\,V - 2\,V}{0.015\,A} = 200\,\Omega$$
+
+The nearest standard value above this is **220 Ω**. Green LEDs drop more voltage (~3 V), so with 220 Ω they run at about 9 mA – a bit dimmer, but still safe.
+
+---
+
+## 🛠️ How to Run
+
+- **Arduino IDE:** rename `main.cpp` to `traffic_light.ino`, select Arduino Uno, upload.
+- **Online:** paste the code into a new Arduino Uno project on [Wokwi](https://wokwi.com) and wire three LEDs as shown above.
