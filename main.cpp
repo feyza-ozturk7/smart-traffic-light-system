@@ -1,39 +1,48 @@
 /**
- * Akıllı Trafik Işığı Sistemi (Smart Traffic Light System)
- * Feyza Öztürk - Marmara Üniversitesi Elektrik-Elektronik Mühendisliği
+ * @file main.cpp
+ * @brief Traffic light controller - my first embedded systems learning project.
+ * @author Feyza Öztürk - Marmara University, Electrical & Electronics Engineering
+ *
+ * Cycles three LEDs through a standard traffic light sequence:
+ * red -> red + yellow -> green -> yellow -> red ...
  */
 
-const int PIN_KIRMIZI = 13;
-const int PIN_SARI    = 12;
-const int PIN_YESIL   = 11;
+#include <Arduino.h>
+
+// --- Pin definitions ---
+const uint8_t PIN_RED    = 13;
+const uint8_t PIN_YELLOW = 12;
+const uint8_t PIN_GREEN  = 11;
+
+// --- Phase durations (milliseconds) ---
+const unsigned long RED_MS    = 3000;
+const unsigned long YELLOW_MS = 1000;
+const unsigned long GREEN_MS  = 3000;
+
+// Sets all three LEDs in one call (true = on, false = off)
+void setLights(bool red, bool yellow, bool green) {
+    digitalWrite(PIN_RED, red ? HIGH : LOW);
+    digitalWrite(PIN_YELLOW, yellow ? HIGH : LOW);
+    digitalWrite(PIN_GREEN, green ? HIGH : LOW);
+}
 
 void setup() {
-    pinMode(PIN_KIRMIZI, OUTPUT);
-    pinMode(PIN_SARI, OUTPUT);
-    pinMode(PIN_YESIL, OUTPUT);
+    pinMode(PIN_RED, OUTPUT);
+    pinMode(PIN_YELLOW, OUTPUT);
+    pinMode(PIN_GREEN, OUTPUT);
+    setLights(false, false, false);
 }
 
 void loop() {
-    // 1. Kırmızı Işık (DUR - 3 Saniye)
-    digitalWrite(PIN_KIRMIZI, HIGH);
-    digitalWrite(PIN_SARI, LOW);
-    digitalWrite(PIN_YESIL, LOW);
-    delay(3000);
+    setLights(true, false, false);   // 1. STOP
+    delay(RED_MS);
 
-    // 2. Kırmızı + Sarı (HAZIRLAN - 1 Saniye)
-    digitalWrite(PIN_SARI, HIGH);
-    delay(1000);
+    setLights(true, true, false);    // 2. GET READY
+    delay(YELLOW_MS);
 
-    // 3. Yeşil Işık (GEÇ - 3 Saniye)
-    digitalWrite(PIN_KIRMIZI, LOW);
-    digitalWrite(PIN_SARI, LOW);
-    digitalWrite(PIN_YESIL, HIGH);
-    delay(3000);
+    setLights(false, false, true);   // 3. GO
+    delay(GREEN_MS);
 
-    // 4. Sarı Işık (YAVAŞLA - 1 Saniye)
-    digitalWrite(PIN_YESIL, LOW);
-    digitalWrite(PIN_SARI, HIGH);
-    delay(1000);
-
-    digitalWrite(PIN_SARI, LOW);
+    setLights(false, true, false);   // 4. SLOW DOWN
+    delay(YELLOW_MS);
 }
