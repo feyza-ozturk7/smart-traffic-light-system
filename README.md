@@ -42,4 +42,14 @@ The nearest standard value above this is **220 Ω**. Green LEDs drop more voltag
 ## 🛠️ How to Run
 
 - **Arduino IDE:** rename `main.cpp` to `traffic_light.ino`, select Arduino Uno, upload.
-- **Online:** paste the code into a new Arduino Uno project on [Wokwi](https://wokwi.com) and wire three LEDs as shown above.
+- **PlatformIO:** run `pio run` (builds `main.cpp` for the Uno; `pio run -t upload` to flash a board).
+
+## 🧪 Wokwi Simulation
+
+[`diagram.json`](diagram.json) contains the full circuit (3 LEDs + 3 × 220 Ω resistors on `D13`/`D12`/`D11`).
+
+1. Open a [new Arduino Uno project](https://wokwi.com/projects/new/arduino-uno) on Wokwi.
+2. Paste [`main.cpp`](main.cpp) into `sketch.ino` and [`diagram.json`](diagram.json) into `diagram.json`.
+3. Press **Start (▶)** and watch the red → red+yellow → green → yellow cycle.
+
+*Locally in VS Code:* install the **PlatformIO** and **Wokwi Simulator** extensions, run `pio run`, then `F1` → **Wokwi: Start Simulator** (configured via [`wokwi.toml`](wokwi.toml)).

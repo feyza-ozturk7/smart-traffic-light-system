@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "author": "Feyza Öztürk",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 100, "left": 0, "attrs": {} },
+    { "type": "wokwi-led", "id": "led_red", "top": -20, "left": 250, "attrs": { "color": "red", "label": "Red (D13)" } },
+    { "type": "wokwi-led", "id": "led_yellow", "top": -20, "left": 190, "attrs": { "color": "yellow", "label": "Yellow (D12)" } },
+    { "type": "wokwi-led", "id": "led_green", "top": -20, "left": 130, "attrs": { "color": "green", "label": "Green (D11)" } },
+    { "type": "wokwi-resistor", "id": "r_red", "top": 60, "left": 247, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r_yellow", "top": 60, "left": 187, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r_green", "top": 60, "left": 127, "rotate": 90, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "uno:13", "r_red:2", "red", [ "v-20", "*" ] ],
+    [ "r_red:1", "led_red:A", "red", [] ],
+    [ "led_red:C", "uno:GND.1", "black", [ "v20", "*" ] ],
+
+    [ "uno:12", "r_yellow:2", "gold", [ "v-26", "*" ] ],
+    [ "r_yellow:1", "led_yellow:A", "gold", [] ],
+    [ "led_yellow:C", "uno:GND.1", "black", [ "v26", "*" ] ],
+
+    [ "uno:11", "r_green:2", "green", [ "v-32", "*" ] ],
+    [ "r_green:1", "led_green:A", "green", [] ],
+    [ "led_green:C", "uno:GND.1", "black", [ "v32", "*" ] ]
+  ],
+  "dependencies": {}
+}
