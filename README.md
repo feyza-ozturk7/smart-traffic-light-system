@@ -3,6 +3,8 @@
 > **My first embedded systems learning project**
 > Marmara University – Electrical & Electronics Engineering · **Feyza Öztürk**
 
+[![Simulate on Wokwi](https://img.shields.io/badge/Simulate_on-Wokwi-00979D?style=for-the-badge&logo=arduino&logoColor=white)](https://wokwi.com/projects/482222544240750593)
+
 A simple Arduino project that cycles three LEDs through a standard traffic light sequence. I built it to learn digital outputs (GPIO), timing, and how to size a current-limiting resistor for an LED.
 
 ---
@@ -47,6 +49,10 @@ The nearest standard value above this is **220 Ω**. Green LEDs drop more voltag
 ## 🧪 Wokwi Simulation
 
 [`diagram.json`](diagram.json) contains the full circuit (3 LEDs + 3 × 220 Ω resistors on `D13`/`D12`/`D11`).
+
+**Live demo:** [open the simulation on Wokwi](https://wokwi.com/projects/482222544240750593) and press **Start (▶)**.
+
+*To recreate it from scratch:*
 
 1. Open a [new Arduino Uno project](https://wokwi.com/projects/new/arduino-uno) on Wokwi.
 2. Paste [`main.cpp`](main.cpp) into `sketch.ino` and [`diagram.json`](diagram.json) into `diagram.json`.
