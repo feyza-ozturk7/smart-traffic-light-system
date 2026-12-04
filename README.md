@@ -4,6 +4,7 @@
 > Marmara University – Electrical & Electronics Engineering · **Feyza Öztürk**
 
 [![Simulate on Wokwi](https://img.shields.io/badge/Simulate_on-Wokwi-00979D?style=for-the-badge&logo=arduino&logoColor=white)](https://wokwi.com/projects/482222544240750593)
+[![Build firmware](https://img.shields.io/github/actions/workflow/status/feyza-ozturk7/smart-traffic-light-system/build.yml?branch=main&style=for-the-badge&label=Build)](https://github.com/feyza-ozturk7/smart-traffic-light-system/actions/workflows/build.yml)
 
 A simple Arduino project that cycles three LEDs through a standard traffic light sequence. I built it to learn digital outputs (GPIO), timing, and how to size a current-limiting resistor for an LED.
 
